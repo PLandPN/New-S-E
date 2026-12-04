@@ -165,7 +165,7 @@
         .row{display:flex;gap:8px;align-items:center;}
         .field{display:flex;flex-direction:column;gap:4px;flex:1;}
         label{font-size:11.5px;color:rgb(148,163,184);}
-        select,input{width:100${P};padding:8px 10px;border-radius:10px;border:1px solid rgb(47,56,77);background:rgb(13,16,22);color:rgb(248,250,252);font-size:13px;outline:none;}
+        select{width:100${P};padding:8px 10px;border-radius:10px;border:1px solid rgb(47,56,77);background:rgb(13,16,22);color:rgb(248,250,252);font-size:13px;outline:none;cursor:pointer;}
         .actions{display:flex;gap:8px;}
         button.primary,button.danger,button.secondary{flex:1;padding:10px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;}
         button.primary{background:rgb(37,99,235);color:rgb(255,255,255);}
@@ -191,8 +191,8 @@
         </div>
         <div class="body">
           <div class="row">
-            <div class="field"><label>من وحدة</label><input type="number" id="from-num" min="1" max="6" value="1"></div>
-            <div class="field"><label>إلى وحدة</label><input type="number" id="to-num" min="1" max="6" value="6"></div>
+            <div class="field"><label>من وحدة</label><select id="from-num"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+            <div class="field"><label>إلى وحدة</label><select id="to-num"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option></select></div>
             <div class="field"><label>السرعة</label><select id="speed"><option value="120">سريعة</option><option value="220" selected>متوازنة</option><option value="400">آمنة</option></select></div>
           </div>
           <div class="actions">
@@ -213,6 +213,8 @@
       const elStart = $("btn-start"), elStop = $("btn-stop"), elReload = $("btn-reload");
       const elStatus = $("status-text"), elPct = $("pct-text"), elBar = $("bar");
       const elLog = $("log"), elDot = $("dot"), elPanel = $("panel"), elFab = $("fab");
+      elFrom.onchange = () => { if (Number(elFrom.value) > Number(elTo.value)) elTo.value = elFrom.value; };
+      elTo.onchange = () => { if (Number(elTo.value) < Number(elFrom.value)) elFrom.value = elTo.value; };
       function log(msg, cls = "") {
         const d = document.createElement("div");
         d.className = cls;
@@ -254,8 +256,8 @@
         const waitMs = Number(elSpeed.value) || 220;
         const stats = { solved: 0, skipped: 0 };
         try {
-          let f = Math.max(1, Number(elFrom.value) || 1);
-          let t = Math.min(6, Number(elTo.value) || 6);
+          let f = Math.min(6, Math.max(1, parseInt(elFrom.value, 10) || 1));
+          let t = Math.min(6, Math.max(1, parseInt(elTo.value, 10) || 6));
           if (f > t) { const tmp = f; f = t; t = tmp; }
           const cur = await api("/api/v1/subjects/7/curriculum");
           if (!cur.ok || !Array.isArray(cur.data?.data)) throw new Error("فشل جلب المنهج — تأكد أنك داخل موقع الثقافة المالية.");
