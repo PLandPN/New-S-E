@@ -249,7 +249,7 @@
     }
     elLblFrom.textContent = "من فصل";
     elLblTo.textContent = "إلى فصل";
-    if (val === "both") {
+    if (!val || val === "both") {
       elRangeRow.classList.add("hidden");
     } else {
       elRangeRow.classList.remove("hidden");
@@ -293,7 +293,7 @@
     const answers = await loadAnswers(trackKey);
     const sec = await api(`/api/study/sections/${track.sectionId}`);
     if (!sec.ok || !Array.isArray(sec.data?.chapters)) {
-      log(`تعذّر فتح مسار ${track.name} على هذا الحساب (كود ${sec.status})`, "warn");
+      log(`تعذّر فتح مسار ${track.name} على هذه الجلسة (كود ${sec.status})`, "warn");
       return;
     }
 
@@ -530,7 +530,7 @@
   }
 
   elStart.onclick = async () => {
-    if (state.running) return;
+    if (state.running || (state.mode === "prog" && !elTrack.value)) return;
     state.running = true;
     state.stopped = false;
     elLog.innerHTML = "";
@@ -599,17 +599,53 @@
       elTitle.textContent = "أداة الحل — الثقافة المالية";
       elTrack.innerHTML = `<option value="fin">الثقافة المالية (6 وحدات)</option>`;
       log("تم اكتشاف موقع الثقافة المالية! اختر الوحدات واضغط (ابدأ الحل).", "info");
-    } else {
-      state.mode = "prog";
-      elTitle.textContent = "أداة الحل — البرمجة";
-      elTrack.innerHTML = `
-        <option value="python">بايثون (25 فصل)</option>
-        <option value="js">جافاسكريبت (54 فصل)</option>
-        <option value="both">الاتنين معاً (بايثون + JS)</option>
-      `;
-      elTrack.value = /\/900\d+/.test(location.pathname) ? "js" : "python";
-      log("تم اكتشاف موقع البرمجة! اختر المسار واضغط (ابدأ الحل).", "info");
+      syncRange();
+      elStart.textContent = "▶ ابدأ الحل";
+      elStart.disabled = false;
+      elStatus.textContent = "جاهز للتشغيل";
+      return;
     }
+
+    state.mode = "prog";
+    const [pyCheck, jsCheck] = await Promise.all([
+      api(`/api/study/sections/${PROG_TRACKS.python.sectionId}`),
+      api(`/api/study/sections/${PROG_TRACKS.js.sectionId}`)
+    ]);
+
+    const hasPy = pyCheck.ok && Array.isArray(pyCheck.data?.chapters) && pyCheck.data.chapters.length > 0;
+    const hasJs = jsCheck.ok && Array.isArray(jsCheck.data?.chapters) && jsCheck.data.chapters.length > 0;
+
+    if (!hasPy && !hasJs) {
+      elTitle.textContent = "أداة الحل — ادخل للغة أولاً";
+      elTrack.innerHTML = `<option value="">أنت في صفحة البوابة</option>`;
+      elTrack.disabled = true;
+      elRangeRow.classList.add("hidden");
+      elStart.textContent = "ادخل لمسار أولاً";
+      elStart.disabled = true;
+      elStatus.textContent = "مطلوب الدخول للغة";
+      log("⚠ لا يمكن الحل من صفحة اختيار اللغة (البوابة).", "warn");
+      log("اضغط على كارت Python أو JavaScript أولاً، ثم شغّل الأداة من الداخل.", "info");
+      return;
+    }
+
+    elTitle.textContent = "أداة الحل — البرمجة";
+    let opts = "";
+    if (hasPy) opts += `<option value="python">بايثون (25 فصل)</option>`;
+    if (hasJs) opts += `<option value="js">جافاسكريبت (54 فصل)</option>`;
+    if (hasPy && hasJs) opts += `<option value="both">الاتنين معاً (بايثون + JS)</option>`;
+    elTrack.innerHTML = opts;
+
+    if (hasPy && !hasJs) {
+      log("تم اكتشاف مسار بايثون! اضغط (ابدأ الحل).", "info");
+      log("لحَل جافاسكريبت: ارجع للبوابة وادخل كارت JavaScript ثم شغّل الأداة.", "warn");
+    } else if (hasJs && !hasPy) {
+      log("تم اكتشاف مسار جافاسكريبت! اضغط (ابدأ الحل).", "info");
+      log("لحَل بايثون: ارجع للبوابة وادخل كارت Python ثم شغّل الأداة.", "warn");
+    } else {
+      elTrack.value = /\/900\d+/.test(location.pathname) ? "js" : "python";
+      log("تم اكتشاف المسارين! اختر المسار واضغط (ابدأ الحل).", "info");
+    }
+
     syncRange();
     elStart.textContent = "▶ ابدأ الحل";
     elStart.disabled = false;
