@@ -22,7 +22,7 @@
   };
 
   const state = {
-    mode: "detecting", // "prog" | "fin"
+    mode: "detecting",
     running: false,
     stopped: false,
     cache: {}
@@ -58,7 +58,6 @@
     return json;
   }
 
-  // الواجهة العائمة المعزولة
   const host = document.createElement("div");
   host.id = HOST_ID;
   host.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:2147483647;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;";
@@ -95,12 +94,12 @@
       .row { display: flex; gap: 8px; align-items: center; }
       .field { display: flex; flex-direction: column; gap: 4px; flex: 1; }
       label { font-size: 11.5px; color: #94a3b8; }
-      select, input[type="number"] {
+      select {
         width: 100%; padding: 8px 10px; border-radius: 10px;
         border: 1px solid #2f384d; background: #0d1016; color: #f8fafc;
-        font-size: 13px; outline: none;
+        font-size: 13px; outline: none; cursor: pointer;
       }
-      select:focus, input:focus { border-color: #3b82f6; }
+      select:focus { border-color: #3b82f6; }
       .actions { display: flex; gap: 8px; }
       button.primary, button.danger, button.secondary {
         flex: 1; padding: 10px; border: none; border-radius: 10px;
@@ -163,11 +162,11 @@
         <div class="row" id="range-row">
           <div class="field">
             <label id="lbl-from">من فصل</label>
-            <input type="number" id="from-num" min="1" value="1">
+            <select id="from-num"></select>
           </div>
           <div class="field">
             <label id="lbl-to">إلى فصل</label>
-            <input type="number" id="to-num" min="1" value="25">
+            <select id="to-num"></select>
           </div>
         </div>
 
@@ -227,14 +226,25 @@
     if (text) elStatus.textContent = text;
   }
 
+  function fillSelect(sel, max, selectedVal) {
+    sel.innerHTML = "";
+    for (let i = 1; i <= max; i++) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = String(i);
+      if (i === selectedVal) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
+
   function syncRange() {
     const val = elTrack.value;
     if (state.mode === "fin") {
       elRangeRow.classList.remove("hidden");
       elLblFrom.textContent = "من وحدة";
       elLblTo.textContent = "إلى وحدة";
-      elFrom.max = 6; elTo.max = 6;
-      elFrom.value = 1; elTo.value = 6;
+      fillSelect(elFrom, 6, 1);
+      fillSelect(elTo, 6, 6);
       return;
     }
     elLblFrom.textContent = "من فصل";
@@ -244,12 +254,18 @@
     } else {
       elRangeRow.classList.remove("hidden");
       const max = PROG_TRACKS[val].max;
-      elFrom.max = max; elTo.max = max;
-      elFrom.value = 1; elTo.value = max;
+      fillSelect(elFrom, max, 1);
+      fillSelect(elTo, max, max);
     }
   }
 
   elTrack.addEventListener("change", syncRange);
+  elFrom.addEventListener("change", () => {
+    if (Number(elFrom.value) > Number(elTo.value)) elTo.value = elFrom.value;
+  });
+  elTo.addEventListener("change", () => {
+    if (Number(elTo.value) < Number(elFrom.value)) elFrom.value = elTo.value;
+  });
 
   $("btn-min").onclick = () => { elPanel.style.display = "none"; elFab.style.display = "block"; };
   elFab.onclick = () => { elFab.style.display = "none"; elPanel.style.display = "block"; };
@@ -270,7 +286,6 @@
     if (state.stopped) throw new Error("STOPPED");
   }
 
-  // ==================== 1) محرك البرمجة (بايثون + جافاسكريبت) ====================
   async function solveProgTrack(trackKey, fromSeq, toSeq, waitMs, stats, progressCtx) {
     const track = PROG_TRACKS[trackKey];
     log(`--- جاري تجهيز مسار ${track.name} ---`, "info");
@@ -378,7 +393,21 @@
     }
   }
 
-  // ==================== 2) محرك الثقافة المالية (100% من أول محاولة) ====================
+  async function openFinTest(id, isCompleted) {
+    const hasQ = (r) => r.ok && Array.isArray(r.data?.data?.test_questions) && r.data.data.test_questions.length > 0;
+    const first = isCompleted ? "retry" : "start";
+    const second = isCompleted ? "start" : "retry";
+    let res = await api(`/api/v1/tests/${id}/${first}`, "POST", {});
+    if (hasQ(res)) return res;
+    res = await api(`/api/v1/tests/${id}/${second}`, "POST", {});
+    if (hasQ(res)) return res;
+    await api(`/api/v1/tests/${id}/abandon`, "POST", {});
+    await delay(180);
+    res = await api(`/api/v1/tests/${id}/${first}`, "POST", {});
+    if (hasQ(res)) return res;
+    return await api(`/api/v1/tests/${id}/${second}`, "POST", {});
+  }
+
   async function solveFinancial(fromUnit, toUnit, waitMs, stats, progressCtx) {
     log("--- جاري تحميل إجابات ومنهج الثقافة المالية ---", "info");
     const answers = await loadAnswers("fin");
@@ -464,12 +493,12 @@
         log(`✓ مراجعة: ${item.title}`, "ok");
 
       } else if (item.item_type === "test") {
-        const start = await api(`/api/v1/tests/${item.id}/start`, "POST", {});
-        if (!start.ok || !start.data?.data) {
+        const start = await openFinTest(item.id, item.is_completed);
+        if (!start.ok || !Array.isArray(start.data?.data?.test_questions)) {
           throw new Error(`فشل بدء اختبار (${item.title}): ${start.status}`);
         }
 
-        const tqList = start.data.data.test_questions || [];
+        const tqList = start.data.data.test_questions;
         for (const tq of tqList) {
           if (answers.tests[String(tq.question_id)] == null) {
             await api(`/api/v1/tests/${item.id}/abandon`, "POST", {});
@@ -500,7 +529,6 @@
     }
   }
 
-  // ==================== التشغيل والكشف التلقائي ====================
   elStart.onclick = async () => {
     if (state.running) return;
     state.running = true;
@@ -522,8 +550,8 @@
 
     try {
       if (state.mode === "fin") {
-        let f = Math.max(1, Number(elFrom.value) || 1);
-        let t = Math.min(6, Number(elTo.value) || 6);
+        let f = Math.min(6, Math.max(1, parseInt(elFrom.value, 10) || 1));
+        let t = Math.min(6, Math.max(1, parseInt(elTo.value, 10) || 6));
         if (f > t) [f, t] = [t, f];
         await solveFinancial(f, t, waitMs, stats, progressCtx);
       } else {
@@ -532,8 +560,9 @@
           await solveProgTrack("python", 1, PROG_TRACKS.python.max, waitMs, stats, progressCtx);
           await solveProgTrack("js", 1, PROG_TRACKS.js.max, waitMs, stats, progressCtx);
         } else {
-          let f = Math.max(1, Number(elFrom.value) || 1);
-          let t = Math.min(PROG_TRACKS[selected].max, Number(elTo.value) || PROG_TRACKS[selected].max);
+          const max = PROG_TRACKS[selected].max;
+          let f = Math.min(max, Math.max(1, parseInt(elFrom.value, 10) || 1));
+          let t = Math.min(max, Math.max(1, parseInt(elTo.value, 10) || max));
           if (f > t) [f, t] = [t, f];
           await solveProgTrack(selected, f, t, waitMs, stats, progressCtx);
         }
