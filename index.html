@@ -39,15 +39,19 @@
     .msg { color: #4ade80; font-size: 12.5px; min-height: 18px; margin-top: 8px; }
     .steps {
       background: #0f131b; border: 1px solid #222b3d; border-radius: 12px;
-      padding: 12px 16px; font-size: 13px; line-height: 1.75; color: #cbd5e1;
+      padding: 12px 16px; font-size: 13px; line-height: 1.8; color: #cbd5e1;
     }
     .steps ol { margin: 6px 0 0; padding-right: 18px; }
+    .note {
+      margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+      background: #172033; color: #93c5fd; font-size: 12px; line-height: 1.65;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>⚡ أداة الحل السريع</h1>
-    <p class="sub">نسختان منفصلتان لتخطي حماية CSP في موقع الثقافة المالية — 100% من أول محاولة بدون أخطاء.</p>
+    <p class="sub">نسختان منفصلتان للبرمجة والثقافة المالية — 100% بدون أخطاء، وتدعم استكمال الاختبارات المعلّقة أو الأقل من 100% تلقائياً.</p>
 
     <div class="section">
       <h2>1) أداة البرمجة (بايثون + جافاسكريبت)</h2>
@@ -70,11 +74,13 @@
     </div>
 
     <div class="steps">
-      <b>التثبيت السريع:</b>
+      <b>طريقة التثبيت والتشغيل:</b>
       <ol>
-        <li><b>الكمبيوتر:</b> اسحب كل زرار إلى شريط المفضلة فوق (<code>Ctrl + Shift + B</code> لإظهاره).</li>
-        <li><b>الموبايل:</b> اضغط <b>نسخ</b>، احفظ أي صفحة في المفضلة، عدّل الرابط والصق الكود المنسوخ مكانه.</li>
+        <li><b>الكمبيوتر:</b> أظهر شريط المفضلة (<code>Ctrl + Shift + B</code>) واسحب كل زرار لفوق.</li>
+        <li><b>الموبايل (Chrome فقط):</b> افتح الرابط في متصفح Chrome، اضغط <b>نسخ</b>، ثم افتح الثلاث نقاط (<b>⋮</b>) واضغط <b>أيقونة النجمة ☆</b> اللي في الصف العلوي ← <b>تعديل</b> ← غيّر الاسم لكلمة قصيرة (<code>برمجة</code> أو <code>مالية</code>) ← امسح الرابط القديم كله والصق الكود المنسوخ مكانه.</li>
+        <li><b>التشغيل على الموبايل:</b> ادخل موقع المنصة، اضغط على <b>شريط العنوان فوق</b> واكتب <code>برمجة</code> أو <code>مالية</code> واضغط على النتيجة اللي جنبها علامة النجمة ⭐.</li>
       </ol>
+      <div class="note">تنبيه: اترك الشاشة مفتوحة أثناء الحل ولا تقفل الموبايل أو تنتقل لتطبيق آخر حتى ينتهي.</div>
     </div>
   </div>
 
@@ -126,6 +132,20 @@
         let data = null;
         try { data = text ? JSON.parse(text) : null; } catch {}
         return { ok: res.ok, status: res.status, data };
+      }
+      async function openTest(id, isCompleted) {
+        const hasQ = (r) => r.ok && Array.isArray(r.data?.data?.test_questions) && r.data.data.test_questions.length > 0;
+        const first = isCompleted ? "retry" : "start";
+        const second = isCompleted ? "start" : "retry";
+        let res = await api("/api/v1/tests/" + id + "/" + first, "POST", {});
+        if (hasQ(res)) return res;
+        res = await api("/api/v1/tests/" + id + "/" + second, "POST", {});
+        if (hasQ(res)) return res;
+        await api("/api/v1/tests/" + id + "/abandon", "POST", {});
+        await delay(180);
+        res = await api("/api/v1/tests/" + id + "/" + first, "POST", {});
+        if (hasQ(res)) return res;
+        return await api("/api/v1/tests/" + id + "/" + second, "POST", {});
       }
       const host = document.createElement("div");
       host.id = HOST_ID;
@@ -262,7 +282,7 @@
             }
             if (item.item_type === "chapter") {
               const bRes = await api("/api/v1/chapters/" + item.id + "/blocks");
-              if (!bRes.ok) throw new Error("فشل فتح درس " + item.id);
+              if (!bRes.ok) throw new Error("فشل فتح درس " + item.id + " (" + bRes.status + ")");
               const blocks = bRes.data?.data?.blocks || [];
               const cleared = new Set(bRes.data?.data?.chapter?.cleared_block_ids || []);
               const qBlocks = blocks.filter((b) => b.type === "question" && !cleared.has(b.id));
@@ -276,20 +296,22 @@
                 await delay(waitMs);
               }
               const comp = await api("/api/v1/chapters/" + item.id + "/complete", "POST", {});
-              if (!comp.ok) throw new Error("فشل إنهاء درس " + item.title);
+              if (!comp.ok) throw new Error("فشل إنهاء درس " + item.title + " (" + comp.status + ")");
               stats.solved++;
               log("✓ درس: " + item.title + " (" + qBlocks.length + ")", "ok");
             } else if (item.item_type === "review") {
               await api("/api/v1/reviews/" + item.id + "/items");
               await delay(Math.max(100, Math.round(waitMs * 0.6)));
               const comp = await api("/api/v1/reviews/" + item.id + "/complete", "POST", {});
-              if (!comp.ok) throw new Error("فشل إنهاء مراجعة " + item.title);
+              if (!comp.ok) throw new Error("فشل إنهاء مراجعة " + item.title + " (" + comp.status + ")");
               stats.solved++;
               log("✓ مراجعة: " + item.title, "ok");
             } else if (item.item_type === "test") {
-              const start = await api("/api/v1/tests/" + item.id + "/start", "POST", {});
-              if (!start.ok || !start.data?.data) throw new Error("فشل بدء اختبار " + item.title);
-              const tqList = start.data.data.test_questions || [];
+              const start = await openTest(item.id, item.is_completed);
+              if (!start.ok || !Array.isArray(start.data?.data?.test_questions)) {
+                throw new Error("فشل بدء اختبار " + item.title + " (" + start.status + ")");
+              }
+              const tqList = start.data.data.test_questions;
               for (const tq of tqList) {
                 if (A.tests[String(tq.question_id)] == null) {
                   await api("/api/v1/tests/" + item.id + "/abandon", "POST", {});
@@ -300,7 +322,7 @@
               for (const tq of tqList) {
                 checkStop();
                 const ans = await api("/api/v1/tests/" + item.id + "/questions/" + tq.id + "/answer", "PUT", { selected_option_id: A.tests[String(tq.question_id)] });
-                if (!ans.ok) throw new Error("فشل حفظ إجابة سؤال " + tq.id);
+                if (!ans.ok) throw new Error("فشل حفظ إجابة سؤال " + tq.id + " (" + ans.status + ")");
                 await delay(qWait);
               }
               const sub = await api("/api/v1/tests/" + item.id + "/submit", "POST", {});
@@ -351,7 +373,7 @@
         copyFin.disabled = false;
         copyFin.onclick = () => copyText(finCode, document.getElementById("msg-fin"));
         const total = Object.keys(finData.chapters || {}).length + Object.keys(finData.tests || {}).length;
-        infoEl.textContent = `جاهز — مدمج بداخله ${total} إجابة للـ 6 وحدات (يعمل بدون تحميل ملفات خارجية).`;
+        infoEl.textContent = `جاهز — مدمج بداخله ${total} إجابة للـ 6 وحدات (يدعم الاختبارات المعلّقة وإعادة المحاولة تلقائياً).`;
       } catch (e) {
         infoEl.textContent = "تعذّر تحميل answers_fin.json (" + e.message + ")";
       }
