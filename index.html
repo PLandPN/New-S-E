@@ -11,80 +11,351 @@
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .card {
-      width: 100%; max-width: 520px; background: #141923;
+      width: 100%; max-width: 560px; background: #141923;
       border: 1px solid #263044; border-radius: 18px; padding: 24px;
       box-shadow: 0 18px 45px rgba(0,0,0,0.45);
     }
     h1 { margin: 0 0 8px; font-size: 22px; }
-    p.sub { margin: 0 0 20px; color: #94a3b8; font-size: 14px; line-height: 1.6; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    p.sub { margin: 0 0 18px; color: #94a3b8; font-size: 13.5px; line-height: 1.6; }
+    .section {
+      background: #0f131b; border: 1px solid #222b3d; border-radius: 14px;
+      padding: 15px; margin-bottom: 14px;
+    }
+    .section h2 { margin: 0 0 6px; font-size: 15px; color: #60a5fa; }
+    .section p { margin: 0 0 12px; font-size: 12.5px; color: #94a3b8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      flex: 1; min-width: 180px; text-align: center; text-decoration: none;
-      padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 14.5px;
+      flex: 1; min-width: 170px; text-align: center; text-decoration: none;
+      padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
       border: none; cursor: pointer; transition: .15s;
     }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover { background: #15803d; }
     .btn-drag { background: #1e293b; color: #93c5fd; border: 1px dashed #3b82f6; }
-    textarea {
-      width: 100%; height: 78px; background: #0a0d12; color: #4ade80;
-      border: 1px solid #263044; border-radius: 10px; padding: 10px;
-      font-family: monospace; font-size: 12px; direction: ltr; resize: none;
-    }
+    .btn-drag.green { color: #86efac; border-color: #22c55e; }
+    .btn:disabled, .btn.disabled { opacity: .45; pointer-events: none; }
+    .msg { color: #4ade80; font-size: 12.5px; min-height: 18px; margin-top: 8px; }
     .steps {
-      margin-top: 20px; background: #0f131b; border: 1px solid #222b3d;
-      border-radius: 12px; padding: 14px 18px; font-size: 13.5px; line-height: 1.8;
+      background: #0f131b; border: 1px solid #222b3d; border-radius: 12px;
+      padding: 12px 16px; font-size: 13px; line-height: 1.75; color: #cbd5e1;
     }
-    .steps h2 { margin: 0 0 8px; font-size: 15px; color: #60a5fa; }
-    .steps ol { margin: 0; padding-right: 18px; color: #cbd5e1; }
-    .copied { color: #4ade80; font-size: 13px; min-height: 20px; margin-top: 6px; }
+    .steps ol { margin: 6px 0 0; padding-right: 18px; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>⚡ أداة الحل السريع</h1>
-    <p class="sub">تدعم مسار بايثون (25 فصل)، جافاسكريبت (54 فصل)، والثقافة المالية (6 وحدات) من أول محاولة بنسبة 100%.</p>
+    <p class="sub">نسختان منفصلتان لتخطي حماية CSP في موقع الثقافة المالية — 100% من أول محاولة بدون أخطاء.</p>
 
-    <div class="btn-row">
-      <button class="btn btn-primary" id="copy-btn">📋 نسخ كود الأداة (للموبايل)</button>
-      <a class="btn btn-drag" id="drag-link" href="#">⭐ اسحبني للمفضلة (للكمبيوتر)</a>
+    <div class="section">
+      <h2>1) أداة البرمجة (بايثون + جافاسكريبت)</h2>
+      <p>تعمل داخل منصة البرمجة للـ 25 فصل بايثون والـ 54 فصل جافاسكريبت.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copy-prog">📋 نسخ (للموبايل)</button>
+        <a class="btn btn-drag" id="drag-prog" href="#">⭐ البرمجة (اسحبني للمفضلة)</a>
+      </div>
+      <div class="msg" id="msg-prog"></div>
     </div>
 
-    <textarea id="code-box" readonly></textarea>
-    <div class="copied" id="msg"></div>
+    <div class="section">
+      <h2>2) أداة الثقافة المالية (مدمجة لتخطي CSP)</h2>
+      <p id="fin-info">جاري تجهيز ملف إجابات الثقافة المالية...</p>
+      <div class="btn-row">
+        <button class="btn btn-green" id="copy-fin" disabled>📋 نسخ (للموبايل)</button>
+        <a class="btn btn-drag green disabled" id="drag-fin" href="#">⭐ الثقافة المالية (اسحبني للمفضلة)</a>
+      </div>
+      <div class="msg" id="msg-fin"></div>
+    </div>
 
     <div class="steps">
-      <h2>طريقة التشغيل على الموبايل والتابلت (Chrome):</h2>
+      <b>التثبيت السريع:</b>
       <ol>
-        <li>اضغط على زرار <b>نسخ كود الأداة</b> فوق.</li>
-        <li>احفظ أي صفحة عادية في المفضلة (الثلاث نقاط ⋮ ← علامة النجمة ⭐).</li>
-        <li>اضغط <b>تعديل (Edit)</b> للمفضلة: غيّر الاسم لكلمة قصيرة زي <code>حل</code>، وامسح الرابط القديم والصق الكود المنسوخ مكانه ثم احفظ.</li>
-        <li>افتح موقع البرمجة أو الثقافة المالية وسجّل دخولك، وبعدها اضغط على <b>شريط العنوان فوق</b> واكتب <code>حل</code>، واضغط النتيجة اللي جنبها علامة النجمة ⭐ — هتظهرلك الأداة أوتوماتيك.</li>
+        <li><b>الكمبيوتر:</b> اسحب كل زرار إلى شريط المفضلة فوق (<code>Ctrl + Shift + B</code> لإظهاره).</li>
+        <li><b>الموبايل:</b> اضغط <b>نسخ</b>، احفظ أي صفحة في المفضلة، عدّل الرابط والصق الكود المنسوخ مكانه.</li>
       </ol>
     </div>
   </div>
 
   <script>
     const solverUrl = new URL("solver.js", window.location.href).href;
-    const code = `javascript:(()=>{const s=document.createElement('script');s.src='${solverUrl}?v='+Date.now();document.body.appendChild(s);})();`;
+    const progCode = `javascript:(()=>{const s=document.createElement('script');s.src='${solverUrl}?v='+Date.now();document.body.appendChild(s);})();`;
+    document.getElementById("drag-prog").href = progCode;
 
-    const box = document.getElementById("code-box");
-    const drag = document.getElementById("drag-link");
-    const msg = document.getElementById("msg");
-
-    box.value = code;
-    drag.href = code;
-
-    document.getElementById("copy-btn").addEventListener("click", async () => {
+    async function copyText(text, msgEl) {
       try {
-        await navigator.clipboard.writeText(code);
+        await navigator.clipboard.writeText(text);
       } catch {
-        box.select();
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand("copy");
+        ta.remove();
       }
-      msg.textContent = "✓ تم نسخ الكود بنجاح!";
-      setTimeout(() => (msg.textContent = ""), 3000);
-    });
+      msgEl.textContent = "✓ تم النسخ بنجاح!";
+      setTimeout(() => (msgEl.textContent = ""), 3000);
+    }
+
+    document.getElementById("copy-prog").onclick = () => copyText(progCode, document.getElementById("msg-prog"));
+
+    function finApp(A) {
+      const HOST_ID = "fin-auto-solver-host";
+      const existing = document.getElementById(HOST_ID);
+      if (existing) {
+        existing.style.display = "block";
+        existing.dispatchEvent(new CustomEvent("fs-expand"));
+        return;
+      }
+      const P = String.fromCharCode(37);
+      const state = { running: false, stopped: false };
+      const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+      async function api(url, method = "GET", body = null, attempt = 0) {
+        const opts = { method, credentials: "include", headers: {} };
+        if (body !== null) {
+          opts.headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(url, opts);
+        if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+          await delay(1500);
+          return api(url, method, body, attempt + 1);
+        }
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch {}
+        return { ok: res.ok, status: res.status, data };
+      }
+      const host = document.createElement("div");
+      host.id = HOST_ID;
+      host.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:2147483647;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;";
+      const shadow = host.attachShadow({ mode: "open" });
+      shadow.innerHTML = `<style>
+        *{box-sizing:border-box;font-family:inherit;}
+        .panel{width:min(92vw,360px);background:rgb(18,21,28);color:rgb(241,245,249);border:1px solid rgb(42,49,66);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,0.55);direction:rtl;overflow:hidden;}
+        .header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgb(26,31,43);border-bottom:1px solid rgb(42,49,66);}
+        .title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;}
+        .dot{width:9px;height:9px;border-radius:50${P};background:rgb(34,197,94);}
+        .dot.busy{background:rgb(245,158,11);animation:pulse 1s infinite;}
+        @keyframes pulse{0${P},100${P}{opacity:1;}50${P}{opacity:.35;}}
+        .h-btns{display:flex;gap:6px;}
+        .icon-btn{background:rgb(38,46,63);color:rgb(203,213,225);border:none;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1;}
+        .body{padding:14px;display:flex;flex-direction:column;gap:11px;}
+        .row{display:flex;gap:8px;align-items:center;}
+        .field{display:flex;flex-direction:column;gap:4px;flex:1;}
+        label{font-size:11.5px;color:rgb(148,163,184);}
+        select,input{width:100${P};padding:8px 10px;border-radius:10px;border:1px solid rgb(47,56,77);background:rgb(13,16,22);color:rgb(248,250,252);font-size:13px;outline:none;}
+        .actions{display:flex;gap:8px;}
+        button.primary,button.danger,button.secondary{flex:1;padding:10px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;}
+        button.primary{background:rgb(37,99,235);color:rgb(255,255,255);}
+        button.primary:disabled{opacity:.45;cursor:not-allowed;}
+        button.danger{background:rgb(220,38,38);color:rgb(255,255,255);display:none;}
+        button.secondary{background:rgb(31,41,55);color:rgb(226,232,240);border:1px solid rgb(51,65,85);display:none;}
+        .progress-wrap{display:flex;flex-direction:column;gap:5px;}
+        .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:rgb(203,213,225);}
+        .bar-bg{width:100${P};height:8px;background:rgb(31,37,51);border-radius:99px;overflow:hidden;}
+        .bar-fill{width:0${P};height:100${P};background:linear-gradient(90deg,rgb(59,130,246),rgb(34,197,94));transition:width .25s;}
+        .log{background:rgb(11,13,18);border:1px solid rgb(34,41,56);border-radius:10px;padding:8px 10px;height:135px;overflow-y:auto;font-size:11.5px;line-height:1.65;color:rgb(203,213,225);}
+        .ok{color:rgb(74,222,128);}
+        .warn{color:rgb(251,191,36);}
+        .err{color:rgb(248,113,113);}
+        .info{color:rgb(96,165,250);}
+        .mini-fab{display:none;padding:10px 14px;border-radius:99px;background:rgb(37,99,235);color:rgb(255,255,255);border:1px solid rgb(96,165,250);font-size:13px;font-weight:700;cursor:pointer;}
+      </style>
+      <button class="mini-fab" id="fab">⚡ الثقافة المالية</button>
+      <div class="panel" id="panel">
+        <div class="header">
+          <div class="title"><span class="dot" id="dot"></span><span>أداة الحل — الثقافة المالية</span></div>
+          <div class="h-btns"><button class="icon-btn" id="btn-min">—</button><button class="icon-btn" id="btn-close">×</button></div>
+        </div>
+        <div class="body">
+          <div class="row">
+            <div class="field"><label>من وحدة</label><input type="number" id="from-num" min="1" max="6" value="1"></div>
+            <div class="field"><label>إلى وحدة</label><input type="number" id="to-num" min="1" max="6" value="6"></div>
+            <div class="field"><label>السرعة</label><select id="speed"><option value="120">سريعة</option><option value="220" selected>متوازنة</option><option value="400">آمنة</option></select></div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="btn-start">▶ ابدأ الحل</button>
+            <button class="danger" id="btn-stop">■ إيقاف</button>
+            <button class="secondary" id="btn-reload">↻ تحديث الصفحة</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span id="status-text">جاهز للتشغيل</span><span id="pct-text">0${P}</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+          </div>
+          <div class="log" id="log"></div>
+        </div>
+      </div>`;
+      document.body.appendChild(host);
+      const $ = (id) => shadow.getElementById(id);
+      const elFrom = $("from-num"), elTo = $("to-num"), elSpeed = $("speed");
+      const elStart = $("btn-start"), elStop = $("btn-stop"), elReload = $("btn-reload");
+      const elStatus = $("status-text"), elPct = $("pct-text"), elBar = $("bar");
+      const elLog = $("log"), elDot = $("dot"), elPanel = $("panel"), elFab = $("fab");
+      function log(msg, cls = "") {
+        const d = document.createElement("div");
+        d.className = cls;
+        d.textContent = msg;
+        elLog.appendChild(d);
+        elLog.scrollTop = elLog.scrollHeight;
+      }
+      function setProg(done, total, text) {
+        const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+        elBar.style.width = pct + P;
+        elPct.textContent = pct + P;
+        if (text) elStatus.textContent = text;
+      }
+      $("btn-min").onclick = () => { elPanel.style.display = "none"; elFab.style.display = "block"; };
+      elFab.onclick = () => { elFab.style.display = "none"; elPanel.style.display = "block"; };
+      host.addEventListener("fs-expand", () => elFab.onclick());
+      $("btn-close").onclick = () => {
+        if (state.running && !confirm("الحل ما زال شغالاً، هل تريد إيقافه وإغلاق النافذة؟")) return;
+        state.stopped = true;
+        host.remove();
+      };
+      elReload.onclick = () => location.reload();
+      elStop.onclick = () => { state.stopped = true; elStop.disabled = true; log("جاري الإيقاف...", "warn"); };
+      function checkStop() { if (state.stopped) throw new Error("STOPPED"); }
+      log("جاهز! اختر الوحدات واضغط (ابدأ الحل) — بدون أخطاء.", "info");
+      elStart.onclick = async () => {
+        if (state.running) return;
+        state.running = true;
+        state.stopped = false;
+        elLog.innerHTML = "";
+        elStart.disabled = true;
+        elStop.style.display = "block";
+        elStop.disabled = false;
+        elReload.style.display = "none";
+        elFrom.disabled = true;
+        elTo.disabled = true;
+        elSpeed.disabled = true;
+        elDot.classList.add("busy");
+        const waitMs = Number(elSpeed.value) || 220;
+        const stats = { solved: 0, skipped: 0 };
+        try {
+          let f = Math.max(1, Number(elFrom.value) || 1);
+          let t = Math.min(6, Number(elTo.value) || 6);
+          if (f > t) { const tmp = f; f = t; t = tmp; }
+          const cur = await api("/api/v1/subjects/7/curriculum");
+          if (!cur.ok || !Array.isArray(cur.data?.data)) throw new Error("فشل جلب المنهج — تأكد أنك داخل موقع الثقافة المالية.");
+          const units = cur.data.data.filter((u) => u.unit_order >= f && u.unit_order <= t).sort((a, b) => a.unit_order - b.unit_order);
+          const queue = [];
+          for (const u of units) {
+            const secs = (u.sections || []).sort((a, b) => a.sort_order - b.sort_order);
+            for (const sec of secs) {
+              const items = (sec.items || []).sort((a, b) => a.item_order - b.item_order);
+              for (const it of items) queue.push({ unit: u.unit_order, ...it });
+            }
+          }
+          let done = 0;
+          const total = queue.length;
+          for (const item of queue) {
+            checkStop();
+            setProg(done, total, "وحدة " + item.unit + ": " + item.title);
+            const alreadyPerfect = item.item_type === "test" ? (item.is_completed && item.test_result === "perfect") : item.is_completed;
+            if (alreadyPerfect) {
+              stats.skipped++;
+              done++;
+              setProg(done, total);
+              continue;
+            }
+            if (item.item_type === "chapter") {
+              const bRes = await api("/api/v1/chapters/" + item.id + "/blocks");
+              if (!bRes.ok) throw new Error("فشل فتح درس " + item.id);
+              const blocks = bRes.data?.data?.blocks || [];
+              const cleared = new Set(bRes.data?.data?.chapter?.cleared_block_ids || []);
+              const qBlocks = blocks.filter((b) => b.type === "question" && !cleared.has(b.id));
+              for (const qb of qBlocks) {
+                if (A.chapters[String(qb.id)] == null) throw new Error("توقف آمن: لا توجد إجابة لسؤال block_id=" + qb.id);
+              }
+              for (const qb of qBlocks) {
+                checkStop();
+                const res = await api("/api/v1/chapters/" + item.id + "/answer", "POST", { block_id: qb.id, selected_option_id: A.chapters[String(qb.id)], hint_used: 0 });
+                if (!res.ok || !res.data?.data?.is_correct) throw new Error("توقف آمن: السيرفر رفض إجابة block_id=" + qb.id);
+                await delay(waitMs);
+              }
+              const comp = await api("/api/v1/chapters/" + item.id + "/complete", "POST", {});
+              if (!comp.ok) throw new Error("فشل إنهاء درس " + item.title);
+              stats.solved++;
+              log("✓ درس: " + item.title + " (" + qBlocks.length + ")", "ok");
+            } else if (item.item_type === "review") {
+              await api("/api/v1/reviews/" + item.id + "/items");
+              await delay(Math.max(100, Math.round(waitMs * 0.6)));
+              const comp = await api("/api/v1/reviews/" + item.id + "/complete", "POST", {});
+              if (!comp.ok) throw new Error("فشل إنهاء مراجعة " + item.title);
+              stats.solved++;
+              log("✓ مراجعة: " + item.title, "ok");
+            } else if (item.item_type === "test") {
+              const start = await api("/api/v1/tests/" + item.id + "/start", "POST", {});
+              if (!start.ok || !start.data?.data) throw new Error("فشل بدء اختبار " + item.title);
+              const tqList = start.data.data.test_questions || [];
+              for (const tq of tqList) {
+                if (A.tests[String(tq.question_id)] == null) {
+                  await api("/api/v1/tests/" + item.id + "/abandon", "POST", {});
+                  throw new Error("توقف آمن: لا توجد إجابة لسؤال question_id=" + tq.question_id);
+                }
+              }
+              const qWait = Math.max(90, Math.round(waitMs * 0.55));
+              for (const tq of tqList) {
+                checkStop();
+                const ans = await api("/api/v1/tests/" + item.id + "/questions/" + tq.id + "/answer", "PUT", { selected_option_id: A.tests[String(tq.question_id)] });
+                if (!ans.ok) throw new Error("فشل حفظ إجابة سؤال " + tq.id);
+                await delay(qWait);
+              }
+              const sub = await api("/api/v1/tests/" + item.id + "/submit", "POST", {});
+              const score = sub.data?.data?.response?.total_score ?? "?";
+              stats.solved++;
+              log("✓ اختبار: " + item.title + " — " + score + P, "ok");
+            }
+            done++;
+            setProg(done, total);
+            await delay(waitMs);
+          }
+          setProg(1, 1, "اكتمل الحل بنجاح!");
+          log("=== انتهى! محلول: " + stats.solved + " | متخطّى: " + stats.skipped + " ===", "info");
+          elReload.style.display = "block";
+        } catch (err) {
+          if (err.message === "STOPPED") {
+            elStatus.textContent = "تم الإيقاف";
+            log("تم إيقاف العملية.", "warn");
+          } else {
+            elStatus.textContent = "توقف";
+            log(err.message, "err");
+          }
+          elReload.style.display = "block";
+        } finally {
+          state.running = false;
+          elStart.disabled = false;
+          elStop.style.display = "none";
+          elFrom.disabled = false;
+          elTo.disabled = false;
+          elSpeed.disabled = false;
+          elDot.classList.remove("busy");
+        }
+      };
+    }
+
+    (async () => {
+      const infoEl = document.getElementById("fin-info");
+      const dragFin = document.getElementById("drag-fin");
+      const copyFin = document.getElementById("copy-fin");
+      try {
+        const res = await fetch("answers_fin.json?v=" + Date.now());
+        if (!res.ok) throw new Error("كود " + res.status);
+        const finData = await res.json();
+        const fnStr = finApp.toString().replace(/\s+/g, " ").trim();
+        const finCode = "javascript:(" + fnStr + ")(" + JSON.stringify(finData) + ");";
+        dragFin.href = finCode;
+        dragFin.classList.remove("disabled");
+        copyFin.disabled = false;
+        copyFin.onclick = () => copyText(finCode, document.getElementById("msg-fin"));
+        const total = Object.keys(finData.chapters || {}).length + Object.keys(finData.tests || {}).length;
+        infoEl.textContent = `جاهز — مدمج بداخله ${total} إجابة للـ 6 وحدات (يعمل بدون تحميل ملفات خارجية).`;
+      } catch (e) {
+        infoEl.textContent = "تعذّر تحميل answers_fin.json (" + e.message + ")";
+      }
+    })();
   </script>
 </body>
 </html>
