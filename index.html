@@ -79,7 +79,7 @@
     </div>
 
     <div class="section ios">
-      <h2>3) الثقافة المالية — نسخة الآيفون (خفيفة ومضمونة)</h2>
+      <h2>3) الثقافة المالية — نسخة الآيفون (مضغوطة جداً)</h2>
       <p id="ios-info">جاري تجهيز نسخة الآيفون الخفيفة...</p>
       <div class="btn-row">
         <button class="btn btn-purple" id="copy-ios-bm" disabled>1) نسخ كود المفضلة (خفيف)</button>
@@ -120,6 +120,8 @@
     }
 
     document.getElementById("copy-prog").onclick = () => copyText(progCode, document.getElementById("msg-prog"));
+
+    const iosBm = `javascript:(()=>{let H="fi",K="f1",D=document,L=localStorage,b=D.getElementById(H);if(b){b.style.display="";return}let A,r=0,s=0,E=t=>{throw new Error(t)},d=t=>new Promise(e=>setTimeout(e,t)),S=(l,k)=>(l||[]).sort((x,y)=>x[k]-y[k]),a=async(u,m,x,i=0)=>{let o={method:m||"GET",credentials:"include"};if(x){o.headers={"Content-Type":"application/json"};o.body=JSON.stringify(x)}let e=await fetch("/api/v1/"+u,o);if((e.status==429||e.status>499)&&i<2){await d(1500);return a(u,m,x,i+1)}return{ok:e.ok,d:await e.json().catch(()=>0)}},P=(u,x={})=>a(u,"POST",x),ot=async(i,c)=>{let h=e=>e.ok&&e.d?.data?.test_questions?.length,x="tests/"+i+"/",p=c?"retry":"start",q=c?"start":"retry",e=await P(x+p);if(h(e))return e;e=await P(x+q);if(h(e))return e;await P(x+"abandon");await d(180);return h(e=await P(x+p))?e:P(x+q)};try{A=JSON.parse(L.getItem(K))}catch{}b=D.createElement("div");b.id=H;b.style.cssText="position:fixed;bottom:10px;left:10px;z-index:9999999;width:275px;background:rgb(18,21,28);color:white;border:1px solid gray;border-radius:10px;padding:9px;direction:rtl;font:13px sans-serif";let o=t=>[1,2,3,4,5,6].map(n=>"<option value="+n+">"+t+" "+n+"</option>").join(""),Q="flex:1;padding:4px;background:black;color:white;border:1px solid gray",B="flex:1;padding:6px;color:white;border:0;border-radius:6px;background:",F="display:flex;gap:4px;margin-bottom:5px";b.innerHTML="<div style='"+F+";justify-content:space-between'><b>⚡ مالية</b><button x>✕</button></div><div x style='"+F+";flex-direction:column'><textarea x rows=2 placeholder='الصق الإجابات هنا' style='background:black;color:white'></textarea><button x style='"+B+"green'>حفظ الإجابات</button></div><div x><div style='"+F+"'><select x style='"+Q+"'>"+o("من")+"</select><select x style='"+Q+"'>"+o("إلى")+"</select><select x style='"+Q+"'><option value=120>سريع</option><option value=220 selected>وسط</option><option value=400>آمن</option></select></div><div style='"+F+"'><button x style='"+B+"royalblue'>▶ ابدأ</button><button x style='display:none;"+B+"crimson'>■ إيقاف</button></div></div><div x style='font-size:12px;color:silver'></div>";D.body.appendChild(b);let[fx,fu,ft,fv,fm,f1,f2,f3,fg,fp,fl]=b.querySelectorAll("[x]");f1.value=1;f2.value=6;f1.onchange=()=>{if(+f1.value>+f2.value)f2.value=f1.value};f2.onchange=()=>{if(+f2.value<+f1.value)f1.value=f2.value};let M=(t,c)=>{fl.textContent=t;fl.style.color=c||"silver"},sy=()=>{let k=A?.chapters&&A?.tests;fu.style.display=k?"none":"flex";fm.style.display=k?"":"none";M(k?"جاهز — اضغط ابدأ":"الصق الإجابات من زر (2) واضغط حفظ")};sy();fv.onclick=()=>{try{let v=ft.value.trim(),j=JSON.parse(v);if(!j.chapters||!j.tests)E(0);A=j;try{L.setItem(K,v)}catch{}sy();M("✓ تم الحفظ! اضغط ابدأ","lime")}catch{M("✗ انسخ من زر (2) فقط","salmon")}};fx.onclick=()=>{if(r&&!confirm("إيقاف؟"))return;s=1;b.remove()};fp.onclick=()=>{s=1;M("جاري الإيقاف...","gold")};fg.onclick=async()=>{if(r||!A)return;r=1;s=0;let ds=v=>[f1,f2,f3,fg].map(e=>e.disabled=v);ds(1);fp.style.display="";try{let f=+f1.value,t=+f2.value,w=+f3.value||220,cu=await a("subjects/7/curriculum"),q=[],dn=0,sl=0,sk=0,C=()=>{if(s)E("S")};if(!cu.ok||!Array.isArray(cu.d?.data))E("ادخل صفحة الثقافة المالية");S(cu.d.data.filter(u=>u.unit_order>=f&&u.unit_order<=t),"unit_order").forEach(u=>S(u.sections,"sort_order").forEach(c=>S(c.items,"item_order").forEach(i=>q.push({u:u.unit_order,...i}))));for(let i of q){C();let T=i.item_type[0],I=i.id,ic=i.is_completed;M("وحدة "+i.u+" ("+dn+"/"+q.length+"): "+i.title,"skyblue");if(T=="t"?ic&&i.test_result=="perfect":ic){sk++;dn++;continue}if(T=="c"){let br=await a("chapters/"+I+"/blocks"),bd=br.d?.data;if(!br.ok)E("فشل درس "+I);let cl=new Set(bd?.chapter?.cleared_block_ids||[]),qb=(bd?.blocks||[]).filter(x=>x.type=="question"&&!cl.has(x.id));for(let x of qb)if(A.chapters[x.id]==null)E("لا إجابة "+x.id);for(let x of qb){C();let rs=await P("chapters/"+I+"/answer",{block_id:x.id,selected_option_id:A.chapters[x.id],hint_used:0});if(!rs.ok||!rs.d?.data?.is_correct)E("رفض "+x.id);await d(w)}if(!(await P("chapters/"+I+"/complete")).ok)E("فشل "+i.title);sl++}else if(T=="r"){await a("reviews/"+I+"/items");await d(Math.max(100,w*.6));if(!(await P("reviews/"+I+"/complete")).ok)E("فشل "+i.title);sl++}else if(T=="t"){let sr=await ot(I,ic),tl=sr.d?.data?.test_questions;if(!sr.ok||!tl)E("فشل اختبار "+i.title);for(let x of tl)if(A.tests[x.question_id]==null){await P("tests/"+I+"/abandon");E("لا إجابة "+x.question_id)}for(let x of tl){C();let an=await a("tests/"+I+"/questions/"+x.id+"/answer","PUT",{selected_option_id:A.tests[x.question_id]});if(!an.ok)E("فشل حفظ "+x.id);await d(Math.max(90,w*.55))}await P("tests/"+I+"/submit");sl++}dn++;await d(w)}M("✓ تم! محلول: "+sl+" | متخطى: "+sk+" — حدّث الصفحة","lime")}catch(e){M(e.message=="S"?"تم الإيقاف":"✗ "+e.message,"salmon")}finally{r=0;ds(0);fp.style.display="none"}}})();`;
 
     function packMap(obj) {
       const keys = Object.keys(obj).map(Number).sort((a, b) => a - b);
@@ -174,158 +176,6 @@
         return m;
       };
       return { chapters: um(), tests: um() };
-    }
-
-    function finLite() {
-      const H = "fin-ios", K = "fin_d1";
-      let b = document.getElementById(H);
-      if (b) { b.style.display = "block"; return; }
-      const up = (s) => {
-        s = (s || "").trim();
-        if (!s.startsWith("FIN1:")) throw new Error("انسخ الإجابات من زر (2) فقط");
-        const rw = atob(s.slice(5).replace(/\s+/g, "")), by = new Uint8Array(rw.length);
-        for (let i = 0; i < rw.length; i++) by[i] = rw.charCodeAt(i);
-        let p = 0;
-        const rv = () => { let n = 0, sh = 0, x; do { x = by[p++]; n |= (x & 127) << sh; sh += 7; } while (x & 128); return n; };
-        const um = () => {
-          const l = rv(), ks = [], m = {};
-          let k = 0;
-          while (ks.length < l) {
-            const d = rv();
-            if (d === 0) { let c = rv(); while (c--) ks.push(++k); }
-            else { k += d; ks.push(k); }
-          }
-          let v = 0;
-          for (let i = 0; i < l; i++) {
-            const u = rv();
-            v += (u & 1) ? -(u + 1) / 2 : u / 2;
-            m[ks[i]] = v;
-          }
-          return m;
-        };
-        return { chapters: um(), tests: um() };
-      };
-      let A = null;
-      try { const sv = localStorage.getItem(K); if (sv) A = up(sv); } catch {}
-      b = document.createElement("div");
-      b.id = H;
-      b.style.cssText = "position:fixed;bottom:12px;left:12px;z-index:2147483647;width:305px;max-width:92vw;box-sizing:border-box;background:rgb(18,21,28);color:rgb(241,245,249);border:1px solid rgb(51,65,85);border-radius:14px;padding:12px;direction:rtl;font:13px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.55)";
-      const o = (t) => [1, 2, 3, 4, 5, 6].map((n) => "<option value=" + n + ">" + t + " " + n + "</option>").join("");
-      const ss = "flex:1;min-width:0;padding:6px;border-radius:8px;border:1px solid rgb(51,65,85);background:rgb(13,16,22);color:white;font-size:12px";
-      b.innerHTML = "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b>⚡ الثقافة المالية</b><button data-i=x style='background:rgb(38,46,63);color:white;border:0;border-radius:6px;width:26px;height:26px;cursor:pointer'>×</button></div><div data-i=su style='display:none;flex-direction:column;gap:7px;margin-bottom:7px'><textarea data-i=ta rows=3 placeholder='الصق الإجابات من زر (2) هنا...' style='box-sizing:border-box;padding:7px;border-radius:8px;border:1px solid rgb(51,65,85);background:rgb(13,16,22);color:white;font-size:12px'></textarea><button data-i=sv style='padding:9px;border:0;border-radius:9px;background:rgb(22,163,74);color:white;font-weight:700;cursor:pointer'>💾 حفظ الإجابات</button></div><div data-i=mn><div style='display:flex;gap:6px;margin-bottom:8px'><select data-i=f style='" + ss + "'>" + o("من") + "</select><select data-i=t style='" + ss + "'>" + o("إلى") + "</select><select data-i=s style='" + ss + "'><option value=120>سريعة</option><option value=220 selected>متوازنة</option><option value=400>آمنة</option></select></div><div style='display:flex;gap:6px;margin-bottom:8px'><button data-i=g style='flex:1;padding:9px;border:0;border-radius:9px;background:rgb(37,99,235);color:white;font-weight:700;cursor:pointer'>▶ ابدأ الحل</button><button data-i=p style='display:none;flex:1;padding:9px;border:0;border-radius:9px;background:rgb(220,38,38);color:white;font-weight:700;cursor:pointer'>■ إيقاف</button></div></div><div data-i=m style='font-size:12px;color:rgb(148,163,184);line-height:1.5'></div>";
-      document.body.appendChild(b);
-      const $ = (k) => b.querySelector("[data-i=" + k + "]");
-      const ef = $("f"), et = $("t"), es = $("s"), eg = $("g"), ep = $("p"), em = $("m"), su = $("su"), mn = $("mn"), ta = $("ta");
-      ef.value = "1"; et.value = "6";
-      ef.onchange = () => { if (+ef.value > +et.value) et.value = ef.value; };
-      et.onchange = () => { if (+et.value < +ef.value) ef.value = et.value; };
-      const msg = (t, c) => { em.textContent = t; em.style.color = c || "rgb(148,163,184)"; };
-      const d = (ms) => new Promise((r) => setTimeout(r, ms));
-      const sync = () => {
-        su.style.display = A ? "none" : "flex";
-        mn.style.display = A ? "block" : "none";
-        msg(A ? "جاهز — اختر الوحدات واضغط ابدأ" : "لأول مرة فقط: الصق الإجابات من زر (2) واضغط حفظ");
-      };
-      sync();
-      $("sv").onclick = () => {
-        try {
-          const val = ta.value.trim();
-          A = up(val);
-          try { localStorage.setItem(K, val); } catch {}
-          sync();
-          msg("✓ تم حفظ الإجابات! اضغط ابدأ الحل", "rgb(74,222,128)");
-        } catch (e) {
-          msg("✗ " + e.message, "rgb(248,113,113)");
-        }
-      };
-      let run = 0, st = 0;
-      $("x").onclick = () => { if (run && !confirm("إيقاف وإغلاق؟")) return; st = 1; b.remove(); };
-      ep.onclick = () => { st = 1; msg("جاري الإيقاف...", "rgb(251,191,36)"); };
-      const api = async (u, m = "GET", bd = null, a = 0) => {
-        const op = { method: m, credentials: "include", headers: {} };
-        if (bd !== null) { op.headers["Content-Type"] = "application/json"; op.body = JSON.stringify(bd); }
-        const r = await fetch(u, op);
-        if ((r.status === 429 || r.status >= 500) && a < 2) { await d(1500); return api(u, m, bd, a + 1); }
-        const tx = await r.text();
-        let j = null;
-        try { j = tx ? JSON.parse(tx) : null; } catch {}
-        return { ok: r.ok, status: r.status, data: j };
-      };
-      const ot = async (i, c) => {
-        const h = (r) => r.ok && Array.isArray(r.data?.data?.test_questions) && r.data.data.test_questions.length > 0;
-        const x = c ? "retry" : "start", y = c ? "start" : "retry";
-        let r = await api("/api/v1/tests/" + i + "/" + x, "POST", {});
-        if (h(r)) return r;
-        r = await api("/api/v1/tests/" + i + "/" + y, "POST", {});
-        if (h(r)) return r;
-        await api("/api/v1/tests/" + i + "/abandon", "POST", {});
-        await d(180);
-        r = await api("/api/v1/tests/" + i + "/" + x, "POST", {});
-        if (h(r)) return r;
-        return api("/api/v1/tests/" + i + "/" + y, "POST", {});
-      };
-      eg.onclick = async () => {
-        if (run || !A) return;
-        run = 1; st = 0; eg.disabled = 1; ep.style.display = "block"; ef.disabled = et.disabled = es.disabled = 1;
-        try {
-          let f = +ef.value, t = +et.value, w = +es.value || 220;
-          if (f > t) [f, t] = [t, f];
-          const cur = await api("/api/v1/subjects/7/curriculum");
-          if (!cur.ok || !Array.isArray(cur.data?.data)) throw new Error("تأكد أنك داخل صفحة الثقافة المالية");
-          const q = [];
-          cur.data.data.filter((u) => u.unit_order >= f && u.unit_order <= t).sort((a, b) => a.unit_order - b.unit_order).forEach((u) => (u.sections || []).sort((a, b) => a.sort_order - b.sort_order).forEach((sc) => (sc.items || []).sort((a, b) => a.item_order - b.item_order).forEach((it) => q.push({ u: u.unit_order, ...it }))));
-          let dn = 0, sl = 0, sk = 0;
-          for (const it of q) {
-            if (st) throw new Error("STOP");
-            msg("وحدة " + it.u + " (" + dn + "/" + q.length + "): " + it.title, "rgb(96,165,250)");
-            const pf = it.item_type === "test" ? (it.is_completed && it.test_result === "perfect") : it.is_completed;
-            if (pf) { sk++; dn++; continue; }
-            if (it.item_type === "chapter") {
-              const br = await api("/api/v1/chapters/" + it.id + "/blocks");
-              if (!br.ok) throw new Error("فشل درس " + it.id);
-              const cl = new Set(br.data?.data?.chapter?.cleared_block_ids || []);
-              const qb = (br.data?.data?.blocks || []).filter((x) => x.type === "question" && !cl.has(x.id));
-              for (const x of qb) if (A.chapters[x.id] == null) throw new Error("توقف آمن: لا إجابة لـ " + x.id);
-              for (const x of qb) {
-                if (st) throw new Error("STOP");
-                const rs = await api("/api/v1/chapters/" + it.id + "/answer", "POST", { block_id: x.id, selected_option_id: A.chapters[x.id], hint_used: 0 });
-                if (!rs.ok || !rs.data?.data?.is_correct) throw new Error("توقف آمن: رفض " + x.id);
-                await d(w);
-              }
-              const cp = await api("/api/v1/chapters/" + it.id + "/complete", "POST", {});
-              if (!cp.ok) throw new Error("فشل إنهاء " + it.title);
-              sl++;
-            } else if (it.item_type === "review") {
-              await api("/api/v1/reviews/" + it.id + "/items");
-              await d(Math.max(100, Math.round(w * 0.6)));
-              const cp = await api("/api/v1/reviews/" + it.id + "/complete", "POST", {});
-              if (!cp.ok) throw new Error("فشل مراجعة " + it.title);
-              sl++;
-            } else if (it.item_type === "test") {
-              const sr = await ot(it.id, it.is_completed);
-              if (!sr.ok || !Array.isArray(sr.data?.data?.test_questions)) throw new Error("فشل اختبار " + it.title);
-              const tl = sr.data.data.test_questions;
-              for (const x of tl) if (A.tests[x.question_id] == null) { await api("/api/v1/tests/" + it.id + "/abandon", "POST", {}); throw new Error("توقف آمن: لا إجابة لـ " + x.question_id); }
-              const qw = Math.max(90, Math.round(w * 0.55));
-              for (const x of tl) {
-                if (st) throw new Error("STOP");
-                const an = await api("/api/v1/tests/" + it.id + "/questions/" + x.id + "/answer", "PUT", { selected_option_id: A.tests[x.question_id] });
-                if (!an.ok) throw new Error("فشل حفظ " + x.id);
-                await d(qw);
-              }
-              await api("/api/v1/tests/" + it.id + "/submit", "POST", {});
-              sl++;
-            }
-            dn++;
-            await d(w);
-          }
-          msg("✓ اكتمل! محلول: " + sl + " | متخطى: " + sk + " — حدّث الصفحة", "rgb(74,222,128)");
-        } catch (e) {
-          msg(e.message === "STOP" ? "تم الإيقاف" : "✗ " + e.message, "rgb(248,113,113)");
-        } finally {
-          run = 0; eg.disabled = 0; ep.style.display = "none"; ef.disabled = et.disabled = es.disabled = 0;
-        }
-      };
     }
 
     function finApp(D) {
@@ -491,8 +341,7 @@
         for (const [k, v] of Object.entries(finData.tests || {})) if (chk.tests[k] !== v) throw new Error("فشل تحقق الاختبارات");
 
         const finCode = "javascript:(" + finApp.toString().replace(/\s+/g, " ").trim() + ")(" + JSON.stringify(packed) + ");";
-        const iosBm = "javascript:(" + finLite.toString().replace(/\s+/g, " ").trim() + ")();";
-        const iosData = "FIN1:" + packed;
+        const iosData = JSON.stringify(finData);
 
         dragFin.href = finCode;
         dragFin.classList.remove("disabled");
@@ -514,4 +363,4 @@
     })();
   </script>
 </body>
-  </html>
+</html>
