@@ -22,7 +22,8 @@
       padding: 15px; margin-bottom: 14px;
     }
     .section h2 { margin: 0 0 6px; font-size: 15px; color: #60a5fa; }
-    .section p { margin: 0 0 12px; font-size: 12.5px; color: #94a3b8; }
+    .section.ios h2 { color: #c084fc; }
+    .section p { margin: 0 0 12px; font-size: 12.5px; color: #94a3b8; line-height: 1.55; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       flex: 1; min-width: 170px; text-align: center; text-decoration: none;
@@ -33,6 +34,10 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-green:hover { background: #15803d; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-purple:hover { background: #6d28d9; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
     .btn-drag { background: #1e293b; color: #93c5fd; border: 1px dashed #3b82f6; }
     .btn-drag.green { color: #86efac; border-color: #22c55e; }
     .btn:disabled, .btn.disabled { opacity: .45; pointer-events: none; }
@@ -51,34 +56,44 @@
 <body>
   <div class="card">
     <h1>⚡ أداة الحل السريع</h1>
-    <p class="sub">نسختان منفصلتان للبرمجة والثقافة المالية — 100% بدون أخطاء، وتعمل بسلاسة على الآيفون والأندرويد والكمبيوتر.</p>
+    <p class="sub">نسخ مخصصة للبرمجة والثقافة المالية — 100% بدون أخطاء، وتعمل على الكمبيوتر والأندرويد والآيفون.</p>
 
     <div class="section">
       <h2>1) أداة البرمجة (بايثون + جافاسكريبت)</h2>
-      <p>تعمل داخل منصة البرمجة للـ 25 فصل بايثون والـ 54 فصل جافاسكريبت.</p>
+      <p>تعمل على الكمبيوتر والأندرويد والآيفون (25 فصل بايثون + 54 فصل جافاسكريبت).</p>
       <div class="btn-row">
-        <button class="btn btn-primary" id="copy-prog">📋 نسخ (للموبايل)</button>
+        <button class="btn btn-primary" id="copy-prog">📋 نسخ (للموبايل والآيفون)</button>
         <a class="btn btn-drag" id="drag-prog" href="#">⭐ البرمجة (اسحبني للمفضلة)</a>
       </div>
       <div class="msg" id="msg-prog"></div>
     </div>
 
     <div class="section">
-      <h2>2) أداة الثقافة المالية (مضغوطة — للآيفون والأندرويد والكمبيوتر)</h2>
-      <p id="fin-info">جاري ضغط وتجهيز ملف إجابات الثقافة المالية...</p>
+      <h2>2) الثقافة المالية — للكمبيوتر والأندرويد</h2>
+      <p id="fin-info">جاري تجهيز ملف إجابات الثقافة المالية...</p>
       <div class="btn-row">
-        <button class="btn btn-green" id="copy-fin" disabled>📋 نسخ (للموبايل والآيفون)</button>
+        <button class="btn btn-green" id="copy-fin" disabled>📋 نسخ (للأندرويد)</button>
         <a class="btn btn-drag green disabled" id="drag-fin" href="#">⭐ الثقافة المالية (اسحبني للمفضلة)</a>
       </div>
       <div class="msg" id="msg-fin"></div>
     </div>
 
+    <div class="section ios">
+      <h2>3) الثقافة المالية — نسخة الآيفون (خفيفة ومضمونة)</h2>
+      <p id="ios-info">جاري تجهيز نسخة الآيفون الخفيفة...</p>
+      <div class="btn-row">
+        <button class="btn btn-purple" id="copy-ios-bm" disabled>1) نسخ كود المفضلة (خفيف)</button>
+        <button class="btn btn-amber" id="copy-ios-data" disabled>2) نسخ الإجابات (مرة واحدة)</button>
+      </div>
+      <div class="msg" id="msg-ios"></div>
+    </div>
+
     <div class="steps">
       <b>طريقة التثبيت والتشغيل:</b>
       <ol>
-        <li><b>الكمبيوتر:</b> أظهر شريط المفضلة (<code>Ctrl + Shift + B</code>) واسحب كل زرار لفوق.</li>
+        <li><b>الكمبيوتر:</b> أظهر شريط المفضلة (<code>Ctrl + Shift + B</code>) واسحب الزرار لفوق.</li>
         <li><b>أندرويد (Chrome):</b> اضغط <b>نسخ</b> ← الثلاث نقاط (<b>⋮</b>) ← <b>أيقونة النجمة ☆</b> فوق ← <b>تعديل</b> ← غيّر الاسم (<code>برمجة</code> أو <code>مالية</code>) وامسح الرابط القديم والصق الكود مكانه. وللتشغيل اكتب الاسم في <b>شريط العنوان</b> واضغط النتيجة اللي جنبها نجمة ⭐.</li>
-        <li><b>آيفون (Safari أو Chrome):</b> اضغط <b>نسخ</b> ← احفظ أي صفحة في المفضلة ← اضغط <b>تعديل</b> ← امسح الرابط القديم والصق الكود مكانه ← شغّلها جوه المنصة (من أيقونة الكتاب 📖 في Safari، أو بكتابة اسمها في شريط العنوان في Chrome).</li>
+        <li><b>آيفون (للثقافة المالية):</b> اضغط زر <b>(1) نسخ كود المفضلة</b> واحفظه في مفضلة Safari أو Chrome باسم <code>مالية</code>. بعدها اضغط زر <b>(2) نسخ الإجابات</b>، ادخل موقع الثقافة المالية وشغّل مفضلة <code>مالية</code>، الصق الإجابات في الخانة اللي هتظهر واضغط <b>حفظ</b> — وبعدها هتشتغل معاك فوراً ومش هتحتاج تلصقها تاني.</li>
       </ol>
       <div class="note">تنبيه: اترك الشاشة مفتوحة أثناء الحل ولا تقفل الموبايل أو تنتقل لتطبيق آخر حتى ينتهي.</div>
     </div>
@@ -89,7 +104,7 @@
     const progCode = `javascript:(()=>{const s=document.createElement('script');s.src='${solverUrl}?v='+Date.now();document.body.appendChild(s);})();`;
     document.getElementById("drag-prog").href = progCode;
 
-    async function copyText(text, msgEl) {
+    async function copyText(text, msgEl, label) {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -100,8 +115,8 @@
         document.execCommand("copy");
         ta.remove();
       }
-      msgEl.textContent = "✓ تم النسخ بنجاح!";
-      setTimeout(() => (msgEl.textContent = ""), 3000);
+      msgEl.textContent = label || "✓ تم النسخ بنجاح!";
+      setTimeout(() => (msgEl.textContent = ""), 3500);
     }
 
     document.getElementById("copy-prog").onclick = () => copyText(progCode, document.getElementById("msg-prog"));
@@ -159,6 +174,158 @@
         return m;
       };
       return { chapters: um(), tests: um() };
+    }
+
+    function finLite() {
+      const H = "fin-ios", K = "fin_d1";
+      let b = document.getElementById(H);
+      if (b) { b.style.display = "block"; return; }
+      const up = (s) => {
+        s = (s || "").trim();
+        if (!s.startsWith("FIN1:")) throw new Error("انسخ الإجابات من زر (2) فقط");
+        const rw = atob(s.slice(5).replace(/\s+/g, "")), by = new Uint8Array(rw.length);
+        for (let i = 0; i < rw.length; i++) by[i] = rw.charCodeAt(i);
+        let p = 0;
+        const rv = () => { let n = 0, sh = 0, x; do { x = by[p++]; n |= (x & 127) << sh; sh += 7; } while (x & 128); return n; };
+        const um = () => {
+          const l = rv(), ks = [], m = {};
+          let k = 0;
+          while (ks.length < l) {
+            const d = rv();
+            if (d === 0) { let c = rv(); while (c--) ks.push(++k); }
+            else { k += d; ks.push(k); }
+          }
+          let v = 0;
+          for (let i = 0; i < l; i++) {
+            const u = rv();
+            v += (u & 1) ? -(u + 1) / 2 : u / 2;
+            m[ks[i]] = v;
+          }
+          return m;
+        };
+        return { chapters: um(), tests: um() };
+      };
+      let A = null;
+      try { const sv = localStorage.getItem(K); if (sv) A = up(sv); } catch {}
+      b = document.createElement("div");
+      b.id = H;
+      b.style.cssText = "position:fixed;bottom:12px;left:12px;z-index:2147483647;width:305px;max-width:92vw;box-sizing:border-box;background:rgb(18,21,28);color:rgb(241,245,249);border:1px solid rgb(51,65,85);border-radius:14px;padding:12px;direction:rtl;font:13px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.55)";
+      const o = (t) => [1, 2, 3, 4, 5, 6].map((n) => "<option value=" + n + ">" + t + " " + n + "</option>").join("");
+      const ss = "flex:1;min-width:0;padding:6px;border-radius:8px;border:1px solid rgb(51,65,85);background:rgb(13,16,22);color:white;font-size:12px";
+      b.innerHTML = "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b>⚡ الثقافة المالية</b><button data-i=x style='background:rgb(38,46,63);color:white;border:0;border-radius:6px;width:26px;height:26px;cursor:pointer'>×</button></div><div data-i=su style='display:none;flex-direction:column;gap:7px;margin-bottom:7px'><textarea data-i=ta rows=3 placeholder='الصق الإجابات من زر (2) هنا...' style='box-sizing:border-box;padding:7px;border-radius:8px;border:1px solid rgb(51,65,85);background:rgb(13,16,22);color:white;font-size:12px'></textarea><button data-i=sv style='padding:9px;border:0;border-radius:9px;background:rgb(22,163,74);color:white;font-weight:700;cursor:pointer'>💾 حفظ الإجابات</button></div><div data-i=mn><div style='display:flex;gap:6px;margin-bottom:8px'><select data-i=f style='" + ss + "'>" + o("من") + "</select><select data-i=t style='" + ss + "'>" + o("إلى") + "</select><select data-i=s style='" + ss + "'><option value=120>سريعة</option><option value=220 selected>متوازنة</option><option value=400>آمنة</option></select></div><div style='display:flex;gap:6px;margin-bottom:8px'><button data-i=g style='flex:1;padding:9px;border:0;border-radius:9px;background:rgb(37,99,235);color:white;font-weight:700;cursor:pointer'>▶ ابدأ الحل</button><button data-i=p style='display:none;flex:1;padding:9px;border:0;border-radius:9px;background:rgb(220,38,38);color:white;font-weight:700;cursor:pointer'>■ إيقاف</button></div></div><div data-i=m style='font-size:12px;color:rgb(148,163,184);line-height:1.5'></div>";
+      document.body.appendChild(b);
+      const $ = (k) => b.querySelector("[data-i=" + k + "]");
+      const ef = $("f"), et = $("t"), es = $("s"), eg = $("g"), ep = $("p"), em = $("m"), su = $("su"), mn = $("mn"), ta = $("ta");
+      ef.value = "1"; et.value = "6";
+      ef.onchange = () => { if (+ef.value > +et.value) et.value = ef.value; };
+      et.onchange = () => { if (+et.value < +ef.value) ef.value = et.value; };
+      const msg = (t, c) => { em.textContent = t; em.style.color = c || "rgb(148,163,184)"; };
+      const d = (ms) => new Promise((r) => setTimeout(r, ms));
+      const sync = () => {
+        su.style.display = A ? "none" : "flex";
+        mn.style.display = A ? "block" : "none";
+        msg(A ? "جاهز — اختر الوحدات واضغط ابدأ" : "لأول مرة فقط: الصق الإجابات من زر (2) واضغط حفظ");
+      };
+      sync();
+      $("sv").onclick = () => {
+        try {
+          const val = ta.value.trim();
+          A = up(val);
+          try { localStorage.setItem(K, val); } catch {}
+          sync();
+          msg("✓ تم حفظ الإجابات! اضغط ابدأ الحل", "rgb(74,222,128)");
+        } catch (e) {
+          msg("✗ " + e.message, "rgb(248,113,113)");
+        }
+      };
+      let run = 0, st = 0;
+      $("x").onclick = () => { if (run && !confirm("إيقاف وإغلاق؟")) return; st = 1; b.remove(); };
+      ep.onclick = () => { st = 1; msg("جاري الإيقاف...", "rgb(251,191,36)"); };
+      const api = async (u, m = "GET", bd = null, a = 0) => {
+        const op = { method: m, credentials: "include", headers: {} };
+        if (bd !== null) { op.headers["Content-Type"] = "application/json"; op.body = JSON.stringify(bd); }
+        const r = await fetch(u, op);
+        if ((r.status === 429 || r.status >= 500) && a < 2) { await d(1500); return api(u, m, bd, a + 1); }
+        const tx = await r.text();
+        let j = null;
+        try { j = tx ? JSON.parse(tx) : null; } catch {}
+        return { ok: r.ok, status: r.status, data: j };
+      };
+      const ot = async (i, c) => {
+        const h = (r) => r.ok && Array.isArray(r.data?.data?.test_questions) && r.data.data.test_questions.length > 0;
+        const x = c ? "retry" : "start", y = c ? "start" : "retry";
+        let r = await api("/api/v1/tests/" + i + "/" + x, "POST", {});
+        if (h(r)) return r;
+        r = await api("/api/v1/tests/" + i + "/" + y, "POST", {});
+        if (h(r)) return r;
+        await api("/api/v1/tests/" + i + "/abandon", "POST", {});
+        await d(180);
+        r = await api("/api/v1/tests/" + i + "/" + x, "POST", {});
+        if (h(r)) return r;
+        return api("/api/v1/tests/" + i + "/" + y, "POST", {});
+      };
+      eg.onclick = async () => {
+        if (run || !A) return;
+        run = 1; st = 0; eg.disabled = 1; ep.style.display = "block"; ef.disabled = et.disabled = es.disabled = 1;
+        try {
+          let f = +ef.value, t = +et.value, w = +es.value || 220;
+          if (f > t) [f, t] = [t, f];
+          const cur = await api("/api/v1/subjects/7/curriculum");
+          if (!cur.ok || !Array.isArray(cur.data?.data)) throw new Error("تأكد أنك داخل صفحة الثقافة المالية");
+          const q = [];
+          cur.data.data.filter((u) => u.unit_order >= f && u.unit_order <= t).sort((a, b) => a.unit_order - b.unit_order).forEach((u) => (u.sections || []).sort((a, b) => a.sort_order - b.sort_order).forEach((sc) => (sc.items || []).sort((a, b) => a.item_order - b.item_order).forEach((it) => q.push({ u: u.unit_order, ...it }))));
+          let dn = 0, sl = 0, sk = 0;
+          for (const it of q) {
+            if (st) throw new Error("STOP");
+            msg("وحدة " + it.u + " (" + dn + "/" + q.length + "): " + it.title, "rgb(96,165,250)");
+            const pf = it.item_type === "test" ? (it.is_completed && it.test_result === "perfect") : it.is_completed;
+            if (pf) { sk++; dn++; continue; }
+            if (it.item_type === "chapter") {
+              const br = await api("/api/v1/chapters/" + it.id + "/blocks");
+              if (!br.ok) throw new Error("فشل درس " + it.id);
+              const cl = new Set(br.data?.data?.chapter?.cleared_block_ids || []);
+              const qb = (br.data?.data?.blocks || []).filter((x) => x.type === "question" && !cl.has(x.id));
+              for (const x of qb) if (A.chapters[x.id] == null) throw new Error("توقف آمن: لا إجابة لـ " + x.id);
+              for (const x of qb) {
+                if (st) throw new Error("STOP");
+                const rs = await api("/api/v1/chapters/" + it.id + "/answer", "POST", { block_id: x.id, selected_option_id: A.chapters[x.id], hint_used: 0 });
+                if (!rs.ok || !rs.data?.data?.is_correct) throw new Error("توقف آمن: رفض " + x.id);
+                await d(w);
+              }
+              const cp = await api("/api/v1/chapters/" + it.id + "/complete", "POST", {});
+              if (!cp.ok) throw new Error("فشل إنهاء " + it.title);
+              sl++;
+            } else if (it.item_type === "review") {
+              await api("/api/v1/reviews/" + it.id + "/items");
+              await d(Math.max(100, Math.round(w * 0.6)));
+              const cp = await api("/api/v1/reviews/" + it.id + "/complete", "POST", {});
+              if (!cp.ok) throw new Error("فشل مراجعة " + it.title);
+              sl++;
+            } else if (it.item_type === "test") {
+              const sr = await ot(it.id, it.is_completed);
+              if (!sr.ok || !Array.isArray(sr.data?.data?.test_questions)) throw new Error("فشل اختبار " + it.title);
+              const tl = sr.data.data.test_questions;
+              for (const x of tl) if (A.tests[x.question_id] == null) { await api("/api/v1/tests/" + it.id + "/abandon", "POST", {}); throw new Error("توقف آمن: لا إجابة لـ " + x.question_id); }
+              const qw = Math.max(90, Math.round(w * 0.55));
+              for (const x of tl) {
+                if (st) throw new Error("STOP");
+                const an = await api("/api/v1/tests/" + it.id + "/questions/" + x.id + "/answer", "PUT", { selected_option_id: A.tests[x.question_id] });
+                if (!an.ok) throw new Error("فشل حفظ " + x.id);
+                await d(qw);
+              }
+              await api("/api/v1/tests/" + it.id + "/submit", "POST", {});
+              sl++;
+            }
+            dn++;
+            await d(w);
+          }
+          msg("✓ اكتمل! محلول: " + sl + " | متخطى: " + sk + " — حدّث الصفحة", "rgb(74,222,128)");
+        } catch (e) {
+          msg(e.message === "STOP" ? "تم الإيقاف" : "✗ " + e.message, "rgb(248,113,113)");
+        } finally {
+          run = 0; eg.disabled = 0; ep.style.display = "none"; ef.disabled = et.disabled = es.disabled = 0;
+        }
+      };
     }
 
     function finApp(D) {
@@ -306,8 +473,11 @@
 
     (async () => {
       const infoEl = document.getElementById("fin-info");
+      const iosInfo = document.getElementById("ios-info");
       const dragFin = document.getElementById("drag-fin");
       const copyFin = document.getElementById("copy-fin");
+      const copyIosBm = document.getElementById("copy-ios-bm");
+      const copyIosData = document.getElementById("copy-ios-data");
       try {
         const res = await fetch("answers_fin.json?v=" + Date.now());
         if (!res.ok) throw new Error("كود " + res.status);
@@ -319,19 +489,29 @@
         const chk = unpackCheck(packed);
         for (const [k, v] of Object.entries(finData.chapters || {})) if (chk.chapters[k] !== v) throw new Error("فشل تحقق الدروس");
         for (const [k, v] of Object.entries(finData.tests || {})) if (chk.tests[k] !== v) throw new Error("فشل تحقق الاختبارات");
-        const fnStr = finApp.toString().replace(/\s+/g, " ").trim();
-        const finCode = "javascript:(" + fnStr + ")(" + JSON.stringify(packed) + ");";
+
+        const finCode = "javascript:(" + finApp.toString().replace(/\s+/g, " ").trim() + ")(" + JSON.stringify(packed) + ");";
+        const iosBm = "javascript:(" + finLite.toString().replace(/\s+/g, " ").trim() + ")();";
+        const iosData = "FIN1:" + packed;
+
         dragFin.href = finCode;
         dragFin.classList.remove("disabled");
         copyFin.disabled = false;
         copyFin.onclick = () => copyText(finCode, document.getElementById("msg-fin"));
+
+        copyIosBm.disabled = false;
+        copyIosData.disabled = false;
+        copyIosBm.onclick = () => copyText(iosBm, document.getElementById("msg-ios"), "✓ تم نسخ كود المفضلة الخفيف — الصقه في المفضلة.");
+        copyIosData.onclick = () => copyText(iosData, document.getElementById("msg-ios"), "✓ تم نسخ الإجابات — الصقها جوه الأداة مرة واحدة.");
+
         const total = Object.keys(finData.chapters || {}).length + Object.keys(finData.tests || {}).length;
-        const kb = (finCode.length / 1024).toFixed(1);
-        infoEl.textContent = `جاهز — نسخة أوفلاين مضغوطة (${kb} KB فقط) بداخلها ${total} إجابة للـ 6 وحدات.`;
+        infoEl.textContent = `جاهز — مدمج بداخله ${total} إجابة للـ 6 وحدات (${(finCode.length / 1024).toFixed(1)} KB).`;
+        iosInfo.textContent = `كود مفضلة خفيف جداً (${(iosBm.length / 1024).toFixed(1)} KB فقط) — الإجابات تُلصق جوه الأداة مرة واحدة وتُحفظ تلقائياً.`;
       } catch (e) {
         infoEl.textContent = "تعذّر تجهيز answers_fin.json (" + e.message + ")";
+        iosInfo.textContent = "تعذّر تجهيز نسخة الآيفون (" + e.message + ")";
       }
     })();
   </script>
 </body>
-</html>
+  </html>
